@@ -127,3 +127,6 @@ node_modules/
 
 # Ignore IDEA files
 .idea/
+
+# ReVanced CLI cache (downloaded by the Makefile; jar already matched by *.jar)
+.tools/

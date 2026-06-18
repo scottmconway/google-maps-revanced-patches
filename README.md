@@ -1,138 +1,42 @@
-<p align="center">
-  <picture>
-    <source
-      width="256px"
-      media="(prefers-color-scheme: dark)"
-      srcset="assets/revanced-headline/revanced-headline-vertical-dark.svg"
-    >
-    <img 
-      width="256px"
-      src="assets/revanced-headline/revanced-headline-vertical-light.svg"
-    >
-  </picture>
-  <br>
-  <a href="https://revanced.app/">
-     <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="assets/revanced-logo/revanced-logo.svg" />
-         <img height="24px" src="assets/revanced-logo/revanced-logo.svg" />
-     </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://github.com/ReVanced">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://i.ibb.co/dMMmCrW/Git-Hub-Mark.png" />
-           <img height="24px" src="https://i.ibb.co/9wV3HGF/Git-Hub-Mark-Light.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="http://revanced.app/discord">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-           <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://reddit.com/r/revancedapp">
-       <picture>
-           <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032351-9d9d5619-8ef7-470a-9eec-2744ece54553.png" />
-           <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032351-9d9d5619-8ef7-470a-9eec-2744ece54553.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://t.me/app_revanced">
-      <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032213-faf25ab8-0bc3-4a94-a730-b524c96df124.png" />
-         <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032213-faf25ab8-0bc3-4a94-a730-b524c96df124.png" />
-      </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://x.com/revancedapp">
-      <picture>
-         <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/93124920/270180600-7c1b38bf-889b-4d68-bd5e-b9d86f91421a.png">
-         <img height="24px" src="https://user-images.githubusercontent.com/93124920/270108715-d80743fa-b330-4809-b1e6-79fbdc60d09c.png" />
-      </picture>
-   </a>&nbsp;&nbsp;&nbsp;
-   <a href="https://www.youtube.com/@ReVanced">
-      <picture>
-         <source height="24px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032714-c51c7492-0666-44ac-99c2-f003a695ab50.png" />
-         <img height="24px" src="https://user-images.githubusercontent.com/13122796/178032714-c51c7492-0666-44ac-99c2-f003a695ab50.png" />
-     </picture>
-   </a>
-   <br>
-   <br>
-   Continuing the legacy of Vanced
-</p>
+# Google Maps Revanced Patches
 
-# 👋🧩 ReVanced Patches template
+This is a collection of revanced patches for the Google Maps Android app, along with a magisk module that can be installed to bind mount those patches onto a legitimate Google Maps APK.
 
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ReVanced/revanced-patches-template/release.yml)
-![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)
+For use without root, a modified version of maps with signature spoofing must be used. As of writing (2026-06), such a build has not been released (see [Google Maps Revanced](https://gitlab.com/ReVanced/revanced-patches/-/merge_requests/6944)).
 
-Template repository for ReVanced Patches.
+These patches were directly authored by Opus 4.8 via Copilot, and may contain issues. They have been tested on Google Maps version 26.21.03.
 
-## ❓ About
+## Installation
+To use these patches with Magisk, do the following:
+* `git clone https://github.com/scottmconway/google-maps-revanced-patches.git && cd google-maps-revanced-patches`
+* Download the APK of a compatible version of Google Maps to patch (eg. [26.21.03](https://www.apkmirror.com/apk/google-inc/maps/google-maps-26-21-03-916832833-release/))
+* Run `make module APK=/path/to/maps.apk` to build the Magisk module
+* Install the module on your device with the Magisk CLI:
+  ```sh
+  adb push maps-patch-module.zip /sdcard/
+  adb shell su -c 'magisk --install-module /sdcard/maps-patch-module.zip'
+  adb reboot
+  ```
+* After rebooting, the patched Google Maps is bind-mounted over the stock install. Verify with:
+  ```sh
+  adb shell su -c 'ls /data/adb/modules/maps_patch_mount'
+  ```
+* If the bind mount is not visible, you may need to reboot once more
 
-This is a template to create a new ReVanced Patches repository.  
-The repository can have multiple patches, and patches from other repositories can be used together.
+## Patches
+`make module` applies the "Remove sponsored search results" patch, which applies the full ad-removal set below:
 
-For an example repository, see [ReVanced Patches](https://github.com/revanced/revanced-patches).
+### Ad removal
+* Remove promoted places - removes promoted/sponsored "square pin" place ads from the map, at every zoom level and during navigation.
+* Remove route overview POI ads - removes promoted POIs shown on the map at the route-overview step.
+* Remove sponsored result cards - removes sponsored cards from the Maps search-results list.
+* Remove Hotels sponsored slot - removes sponsored results in the Hotels search listing.
 
-## 🚀 Get started
+### UI tweaks
+* Hide bottom navigation bar - hides the Explore / You / Contribute bottom bar to enlarge the map.
 
-To start using this template, follow these steps:
+### Telemetry
+* Block navigation logging - stops the app sending `ReportNavigationLogging` telemetry requests.
 
-1. [Create a new repository using this template](https://github.com/new?template_name=revanced-patches-template&template_owner=ReVanced)
-2. Set up the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the [group of the project](patches/build.gradle.kts#L1),
-and the [About](patches/build.gradle.kts#L5-L11))
-3. Update dependencies in the [libs.versions.toml](gradle/libs.versions.toml) file
-4. [Create a pass-phrased GPG master key and subkey](https://mikeross.xyz/create-gpg-key-pair-with-subkeys/)
-5. Add the following GitHub secrets:
-   1. [GPG_PRIVATE_KEY](.github/workflows/release.yml#L52): The ASCII-armored GPG key
-   2. [GPG_PASSPHRASE](.github/workflows/release.yml#L53): The passphrase for the GPG key
-6. Add the following GitHub variables:
-   1. [GPG_FINGERPRINT](.github/workflows/release.yml#L54): The fingerprint of the GPG key
-7. Set up the [README.md](README.md) file[^1] (e.g, title, description, license, summary of the patches
-that are included in the repository), the [issue templates](.github/ISSUE_TEMPLATE)[^2]  and the [contribution guidelines](CONTRIBUTING.md)[^3]
-
-🎉 You are now ready to start creating patches!
-
-[^1]: [Example README.md file](https://github.com/ReVanced/revanced-patches/blob/main/README.md)
-[^2]: [Example issue templates](https://github.com/ReVanced/revanced-patches/tree/main/.github/ISSUE_TEMPLATE)
-[^3]: [Example contribution guidelines](https://github.com/ReVanced/revanced-patches/blob/main/CONTRIBUTING.md)
-
-## 🔘 Optional steps
-
-You can also add the following things to the repository:
-
-- API documentation, if you want to publish your patches as a library
-
-## 🧑‍💻 Usage
-
-To develop and release ReVanced Patches using this template, some things need to be considered:
-
-- Development starts in feature branches. Once a feature branch is ready, it is squashed and merged into the `dev` branch
-- The `dev` branch is merged into the `main` branch once it is ready for release
-- Semantic versioning is used to version ReVanced Patches. ReVanced Patches have a public API for other patches to use
-- Semantic commit messages are used for commits
-- Commits on the `dev` branch and `main` branch are automatically released
-via the [release.yml](.github/workflows/release.yml) workflow, which is also responsible for generating the changelog
-and updating the version of ReVanced Patches. It is triggered by pushing to the `dev` or `main` branch.
-The workflow uses the `publish` task to publish the release of ReVanced Patches
-- The `buildAndroid` task is used to build ReVanced Patches so that it can be used on Android.
-The `publish` task depends on the `buildAndroid` task, so it will be run automatically when publishing a release.
-
-## 📚 Everything else
-
-### 📙 Contributing
-
-Thank you for considering contributing to ReVanced Patches template.  
-You can find the contribution guidelines [here](CONTRIBUTING.md).
-
-### 🛠️ Building
-
-To build ReVanced Patches template,
-you can follow the [ReVanced documentation](https://github.com/ReVanced/revanced-documentation).
-
-## 📜 License
-
-ReVanced Patches template is licensed under the GPLv3 license.
-Please see the [license file](LICENSE) for more information.
-[tl;dr](https://www.tldrlegal.com/license/gnu-general-public-license-v3-gpl-3) you may copy, distribute
-and modify ReVanced Patches template as long as you track changes/dates in source files.
-Any modifications to ReVanced Patches template must also be made available under the GPL,
-along with build & install instructions.
+### Diagnostics - requires a module-debug build
+* Allow user certificates - trusts user-installed CAs so the app can be MITM-proxied with tools such as OWASP ZAP.
